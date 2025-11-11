@@ -236,7 +236,7 @@ export declare namespace Evalite {
 
   export type Scorer<TInput, TOutput, TExpected> = (
     opts: ScoreInput<TInput, TOutput, TExpected>
-  ) => MaybePromise<Score>;
+  ) => MaybePromise<Score | Score[]>;
 
   export interface DataShape<TInput, TExpected = undefined> {
     input: TInput;
@@ -284,7 +284,12 @@ export declare namespace Evalite {
     description?: string;
     scorer: (
       input: Evalite.ScoreInput<TInput, TOutput, TExpected>
-    ) => Evalite.MaybePromise<number | Evalite.UserProvidedScoreWithMetadata>;
+    ) => Evalite.MaybePromise<
+      | number
+      | Evalite.UserProvidedScoreWithMetadata
+      | Evalite.Score[]
+      | Evalite.UserProvidedScoreWithMetadata[]
+    >;
   };
 
   export interface Trace {

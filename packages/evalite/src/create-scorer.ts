@@ -3,9 +3,9 @@ import type { Evalite } from "./types.js";
 export const createScorer = <TInput, TOutput, TExpected>(
   opts: Evalite.ScorerOpts<TInput, TOutput, TExpected>
 ): Evalite.Scorer<TInput, TOutput, TExpected> => {
-  return async (input: Evalite.ScoreInput<TInput, TOutput, TExpected>) => {
-    const score = await opts.scorer(input);
-
+  const normalizeScore = (
+    score: number | Evalite.Score | Evalite.UserProvidedScoreWithMetadata
+  ): Evalite.Score => {
     if (typeof score === "object") {
       if (typeof score.score !== "number") {
         throw new Error(
@@ -31,5 +31,17 @@ export const createScorer = <TInput, TOutput, TExpected>(
       name: opts.name ?? "Unnamed Scorer",
       score,
     };
+  };
+
+  return async (input: Evalite.ScoreInput<TInput, TOutput, TExpected>) => {
+    const score = await opts.scorer(input);
+
+    // Handle arrays of scores
+    if (Array.isArray(score)) {
+      return score.map(normalizeScore);
+    }
+
+    // Handle single score
+    return normalizeScore(score);
   };
 };

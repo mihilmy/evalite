@@ -243,11 +243,13 @@ export const DisplayEvaliteFile = ({ file }: { file: Evalite.File }) => {
     );
   }
 
+  const basename = file.path.split("/").pop()!;
+
   return (
-    <Button asChild className="uppercase" variant={"secondary"} size={"sm"}>
+    <Button asChild variant={"secondary"} size={"sm"}>
       <a href={downloadFile(file.path)}>
         <DownloadIcon className="size-4" />
-        <span>.{extension}</span>
+        <span>{basename}</span>
       </a>
     </Button>
   );
